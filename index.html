@@ -1,0 +1,12 @@
+$source = @(
+  "lakshika_proposal_checked.html",
+  "lakshika_proposal_plus (1).html"
+) | Where-Object { Test-Path -LiteralPath $_ } |
+Select-Object -First 1
+
+if ($source) {
+    Copy-Item -LiteralPath $source -Destination "index.html"
+    Write-Host "SUCCESS: index.html created from $source"
+} else {
+    Write-Host "ERROR: No source HTML file found"
+}
